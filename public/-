@@ -1,0 +1,181 @@
+Script started on 2024-09-26 06:05:25+01:00 [<not executed on terminal>]
+U20231001@host01:~/web/unimasoft.id/public_html/public$ q /dev/nullls
+bash: q: command not found
+U20231001@host01:~/web/unimasoft.id/public_html/public$ cd ../../..
+U20231001@host01:~/web$ ls
+birosolusi.com      dev.unimasoft.id   produk.unimasoft.id
+demo.menune.com     dev7.unimasoft.id  produk7.unimasoft.id
+dev.birosolusi.com  menune.com         unimasoft.id
+U20231001@host01:~/web$ cd dev.unimasoft.id
+U20231001@host01:~/web/dev.unimasoft.id$ ls
+cgi-bin  document_errors  logs  private  public_html  stats
+U20231001@host01:~/web/dev.unimasoft.id$ cd public_html
+U20231001@host01:~/web/dev.unimasoft.id/public_html$ ls
+UNI-KOST    edugator                menyou              sakip
+abs         index.lama              papuatengah         sewme
+absen-app   index.php               personal            soneeg
+bofi        index_list_folder.lama  phpinfo.php         sposerp
+boim        logo.png                rn-billing-service  unimasoft-sakip
+dpkpck_new  logou.png               robots.txt          vod
+U20231001@host01:~/web/dev.unimasoft.id/public_html$ cd UNI-KOST
+U20231001@host01:~/web/dev.unimasoft.id/public_html/UNI-KOST$ ls
+README.md  composer            config        phpunit.xml  storage
+app        composer-setup.php  database      public       tests
+artisan    composer.json       index.php     resources    vendor
+bootstrap  composer.lock       package.json  routes       vite.config.js
+U20231001@host01:~/web/dev.unimasoft.id/public_html/UNI-KOST$ ls -al
+total 3260
+drwxr-xr-x 13 U20231001 www-data     4096 Aug 24 15:08 .
+drwxr-x--x 20 U20231001 www-data     4096 Aug 22 17:25 ..
+-rw-rw-r--  1 U20231001 www-data      258 Dec 18  2023 .editorconfig
+-rwxr-xr-x  1 U20231001 www-data     1589 Aug 24 14:57 .env
+-rw-rw-r--  1 U20231001 www-data     1413 Mar 14  2024 .env.example
+-rw-rw-r--  1 U20231001 U20231001       0 Aug 24 14:57 .ev
+drwxr-xr-x  8 U20231001 www-data     4096 Sep 17 19:29 .git
+-rw-rw-r--  1 U20231001 www-data      186 Dec 18  2023 .gitattributes
+-rw-rw-r--  1 U20231001 www-data      243 Dec 18  2023 .gitignore
+-rw-rw-r--  1 U20231001 www-data       94 Dec 18  2023 .htaccess
+-rw-rw-r--  1 U20231001 www-data     4144 Dec 18  2023 README.md
+drwxr-xr-x  7 U20231001 www-data     4096 Dec 18  2023 app
+-rw-rw-r--  1 U20231001 www-data     1686 Dec 18  2023 artisan
+drwxr-xr-x  3 U20231001 www-data     4096 Dec 18  2023 bootstrap
+-rwxr-xr-x  1 U20231001 www-data  2861347 Dec 18  2023 composer
+-rwxr-xr-x  1 U20231001 www-data    58167 Dec 18  2023 composer-setup.php
+-rw-rw-r--  1 U20231001 www-data     1988 Mar 14  2024 composer.json
+-rw-rw-r--  1 U20231001 www-data   299969 Mar 14  2024 composer.lock
+drwxr-xr-x  2 U20231001 www-data     4096 Dec 18  2023 config
+drwxr-xr-x  5 U20231001 www-data     4096 Dec 18  2023 database
+-rw-rw-r--  1 U20231001 www-data       99 Dec 18  2023 index.php
+-rw-rw-r--  1 U20231001 www-data      248 Dec 18  2023 package.json
+-rw-rw-r--  1 U20231001 www-data     1084 Dec 18  2023 phpunit.xml
+drwxr-xr-x  9 U20231001 www-data     4096 Mar 25  2024 public
+drwxr-xr-x  5 U20231001 www-data     4096 Dec 18  2023 resources
+drwxr-xr-x  2 U20231001 www-data     4096 Apr 25 09:03 routes
+drwxr-xr-x  5 U20231001 www-data     4096 Dec 18  2023 storage
+drwxr-xr-x  4 U20231001 www-data     4096 Dec 18  2023 tests
+drwxr-xr-x 41 U20231001 www-data     4096 Dec 18  2023 vendor
+-rw-rw-r--  1 U20231001 www-data      263 Dec 18  2023 vite.config.js
+U20231001@host01:~/web/dev.unimasoft.id/public_html/UNI-KOST$ cat .env
+APP_NAME=UNI-KOST
+APP_ENV=local
+APP_KEY=base64:1QR7gPY1CmxYA+TPpE3VjVvCORfDoGOVsZk2bpeF8GM=
+APP_DEBUG=true
+APP_URL=https://dev.unimasoft.id/UNI-KOST
+
+LOG_CHANNEL=stack
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=debug
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=U20231001_unikost
+DB_USERNAME=U20231001_unikost
+DB_PASSWORD=Admin123!
+
+BROADCAST_DRIVER=log
+CACHE_DRIVER=file
+FILESYSTEM_DISK=public
+QUEUE_CONNECTION=sync
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+
+MEMCACHED_HOST=127.0.0.1
+
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=465
+MAIL_USERNAME=unikost4@gmail.com
+MAIL_PASSWORD=sbyhilqsqrakyioh
+MAIL_ENCRYPTION=ssl
+MAIL_FROM_ADDRESS=null
+MAIL_FROM_ADDRESS=unikost4@gmail.com
+MAIL_FROM_NAME="${APP_NAME}"
+MAIL_DRIVER=sendmail
+MAIL_AUTH_MODE=login
+
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=
+AWS_USE_PATH_STYLE_ENDPOINT=false
+
+PUSHER_APP_ID=
+PUSHER_APP_KEY=
+PUSHER_APP_SECRET=
+PUSHER_HOST=
+PUSHER_PORT=443
+PUSHER_SCHEME=https
+PUSHER_APP_CLUSTER=mt1
+
+VITE_APP_NAME="${APP_NAME}"
+VITE_PUSHER_APP_KEY="${PUSHER_APP_KEY}"
+VITE_PUSHER_HOST="${PUSHER_HOST}"
+VITE_PUSHER_PORT="${PUSHER_PORT}"
+VITE_PUSHER_SCHEME="${PUSHER_SCHEME}"
+VITE_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
+
+MIDTRANS_MERCHANT_ID=G043411177
+MIDTRANS_CLIENT_KEY=SB-Mid-client-G4KP-XNwoX3HXzST
+MIDTRANS_SERVER_KEY=SB-Mid-server-p5gI_jmv9Bmvz9Q2BEWte2n9
+MIDTRANS_IS_PRODUCTION=false
+MIDTRANS_SNAP_URL=https://app.sandbox.midtrans.com/snap/snap.js
+
+FILESYSTEM_DISK=public
+FONTE_TOKEN="diLrf2RiuRB-u9STCazt"
+U20231001@host01:~/web/dev.unimasoft.id/public_html/UNI-KOST$ ls
+README.md  composer            config        phpunit.xml  storage
+app        composer-setup.php  database      public       tests
+artisan    composer.json       index.php     resources    vendor
+bootstrap  composer.lock       package.json  routes       vite.config.js
+U20231001@host01:~/web/dev.unimasoft.id/public_html/UNI-KOST$ cd ../..
+U20231001@host01:~/web/dev.unimasoft.id$ ls
+cgi-bin  document_errors  logs  private  public_html  stats
+U20231001@host01:~/web/dev.unimasoft.id$ ls
+cgi-bin  document_errors  logs  private  public_html  stats
+U20231001@host01:~/web/dev.unimasoft.id$ cd ..
+U20231001@host01:~/web$ ls
+birosolusi.com      dev.unimasoft.id   produk.unimasoft.id
+demo.menune.com     dev7.unimasoft.id  produk7.unimasoft.id
+dev.birosolusi.com  menune.com         unimasoft.id
+U20231001@host01:~/web$ cd birosolusi.com
+U20231001@host01:~/web/birosolusi.com$ ls
+cgi-bin  document_errors  logs  private  public_html  stats
+U20231001@host01:~/web/birosolusi.com$ cd public_html
+U20231001@host01:~/web/birosolusi.com/public_html$ ls
+application      google74de8505638df150.html  license.txt    system
+assets           index.php                    phpinfoku.php  test_log.php
+composer.json    index_asli.html              readme.rst
+contributing.md  index_asli2.html             robots.txt
+U20231001@host01:~/web/birosolusi.com/public_html$ <ublic_html$ cd ../../dev.birosolusi.com/public_html
+U20231001@host01:~/web/dev.birosolusi.com/public_html$ ls
+UNI-KOST    edugator   logou.png           sposerp
+dpkpck      index.php  phpinfo.php         unimasoft-sakip
+dpkpck_new  logo.png   rn-billing-service
+U20231001@host01:~/web/dev.birosolusi.com/public_html$ ls
+UNI-KOST    edugator   logou.png           sposerp
+dpkpck      index.php  phpinfo.php         unimasoft-sakip
+dpkpck_new  logo.png   rn-billing-service
+U20231001@host01:~/web/dev.birosolusi.com/public_html$ cd ../../
+U20231001@host01:~/web$ cd dev.unimasoft.id/public_html
+U20231001@host01:~/web/dev.unimasoft.id/public_html$ ls
+UNI-KOST    edugator                menyou              sakip
+abs         index.lama              papuatengah         sewme
+absen-app   index.php               personal            soneeg
+bofi        index_list_folder.lama  phpinfo.php         sposerp
+boim        logo.png                rn-billing-service  unimasoft-sakip
+dpkpck_new  logou.png               robots.txt          vod
+U20231001@host01:~/web/dev.unimasoft.id/public_html$ ls
+UNI-KOST    edugator                menyou              sakip
+abs         index.lama              papuatengah         sewme
+absen-app   index.php               personal            soneeg
+bofi        index_list_folder.lama  phpinfo.php         sposerp
+boim        logo.png                rn-billing-service  unimasoft-sakip
+dpkpck_new  logou.png               robots.txt          vod
+U20231001@host01:~/web/dev.unimasoft.id/public_html$ exit
+
+Script done on 2024-09-26 06:18:14+01:00 [COMMAND_EXIT_CODE="0"]

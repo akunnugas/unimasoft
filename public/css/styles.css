@@ -1,0 +1,1078 @@
+/*===== GOOGLE FONTS =====*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/*===== VARIABLES CSS =====*/
+:root {
+  --header-height: 3rem;
+
+  /*========== Colors ==========*/
+  --first-color: #000000;
+  --first-color-alt: #464646;
+  --first-color-send: #919191;
+  --title-color: #161212;
+  --text-color: #5B5757;
+  --text-color-light: #8F8A8A;
+  --body-color: #FEFBFB;
+  --container-color: #FFF;
+  --bgnav: rgba(255, 255, 255, 0.7);
+  --about: #161616;
+
+  /*========== Font and typography ==========*/
+  --body-font: 'Poppins', sans-serif;
+  --biggest-font-size: 2rem;
+  --h2-font-size: 1.25rem;
+  --h3-font-size: 1.125rem;
+  --normal-font-size: .938rem;
+  --small-font-size: .813rem;
+
+  /*========== Font weight ==========*/
+  --font-semi-bold: 600;
+  --font-bold: 700;
+
+  /*========== Margenes ==========*/
+  --mb-1: .5rem;
+  --mb-2: 1rem;
+  --mb-3: 1.5rem;
+  --mb-4: 2rem;
+  --mb-5: 2.5rem;
+  --mb-6: 3rem;
+  /*========== z index ==========*/
+
+  --z-tooltip: 10;
+  --z-fixed: 100;
+}
+
+@media screen and (min-width: 968px){
+  :root{
+    --biggest-font-size: 3rem;
+    --h2-font-size: 1.75rem;
+    --h3-font-size: 1.25rem;
+    --normal-font-size: 1rem;
+    --small-font-size: .875rem;
+  }
+}
+
+/*========== BASE ==========*/
+*,::before,::after{
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+/*========== Variables Dark theme ==========*/
+body.dark-theme{
+  --first-color-send: rgb(22, 18, 18);
+  --title-color: #F3F1F1;
+  --text-color: #D1C7C8;
+  --body-color: #251D1E;
+  --container-color: #302728;
+  --bgnav: rgba(22, 18, 18, 0.7);
+  --about: #161212;
+}
+
+/*========== Button Dark/Light ==========*/
+.change-theme{
+  position: absolute;
+  right: 1.5rem;
+  top: 2.2rem;
+  display: flex;
+  color: var(--title-color);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+body{
+  margin: var(--header-height) 0 0 0;
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  background-color: var(--body-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+h1,h2,h3,ul,p{
+  margin: 0;
+}
+
+h1,h2,h3{
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+ul{
+  padding: 0;
+  list-style: none;
+}
+
+a{
+  text-decoration: none;
+}
+
+img{
+  max-width: 100%;
+  height: auto;
+}
+
+/*========== CLASS CSS ==========*/
+.section{
+  padding: 4rem 0 2rem;
+}
+
+.section-title, .section-title-center{
+  font-size: var(--h2-font-size);
+  color: var(--title-color);
+  text-align: center;
+  margin-bottom: var(--mb-3);
+}
+
+.section-title-desc, .section-title-center{
+  font-size: var(--h4-font-size);
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: var(--mb-3);
+  padding-bottom: 1rem;
+}
+
+/*========== LAYOUT ==========*/
+.l-main{
+  overflow: hidden;
+}
+
+.bd-container{
+  max-width: 968px;
+  width: calc(100% - 3rem);
+  margin-left: var(--mb-3);
+  margin-right: var(--mb-3);
+}
+
+.bd-grid{
+  display: grid;
+  gap: 1.5rem;
+}
+
+.l-header {
+  width: 100%;
+  height: 85px; /* Ubah tinggi header sesuai dengan kebutuhan Anda */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-fixed);
+  background-color: var(--body-color);
+  transition: background-color 0.3s ease;
+}
+
+
+/*========== NAV ==========*/
+.nav {
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media screen and (max-width: 768px) {
+  .nav__menu {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    right: 0;
+    width: 90%;
+    margin: 0 auto;
+    padding: 2.5rem 0 0;
+    text-align: center;
+    background-color: var(--body-color);
+    transition: .4s;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    border-radius: 2rem;
+    z-index: var(--z-fixed);
+  }
+
+  .l-header {
+    width: 100%;
+    height: 55px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-fixed);
+    background-color: var(--body-color);
+    transition: background-color 0.3s ease;
+  }
+}
+
+.nav__item {
+  margin-bottom: var(--mb-3);
+  position: relative;
+}
+
+.nav__link,
+.nav__logo,
+.nav__toggle {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  transition: .3s;
+  text-decoration: none;
+}
+
+.nav__logo:hover {
+  color: var(--first-color);
+}
+
+/* Animasi garis bawah yang sama saat hover */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background-color: var(--title-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav__toggle {
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* Show menu */
+.show-menu{
+  top: calc(var(--header-height) + 1rem);
+}
+
+/* Active menu link */
+.active-link {
+  position: relative;
+}
+
+.active-link::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background-color: var(--title-color);
+  transform: scaleX(0); /* Untuk membuat garis bawah awalnya tidak terlihat */
+  transition: transform 0.3s ease-in-out; /* Menambahkan animasi transformasi */
+}
+
+.nav__link.active-link::after {
+  transform: scaleX(1); /* Untuk membuat garis bawah selalu terlihat pada tautan yang aktif */
+}
+
+.nav__link:hover::after {
+  transform: scaleX(0); /* Untuk membuat garis bawah terlihat saat dihover */
+}
+
+
+/* Change background header */
+.scroll-header{
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  background-color: var(--bgnav); /* Atur latar belakang dengan 50% transparansi (RGBA) */
+  backdrop-filter: blur(5px); /* Tingkatkan blur (misalnya, 10px) ketika digulir */
+}
+
+
+/*========== HOME ==========*/
+
+.home{
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.home__title {
+  font-size: 12vw; /* Adjust this value as needed */
+  font-weight: var(--font-bold);
+  margin-top: var(--mb-1);
+  margin-bottom: var(--mb-1);
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Media query for screens under 768px width */
+@media (max-width: 768px) {
+  .home__title {
+    font-size: 13vw; /* Adjust this value as needed for smaller screens */
+    justify-content: flex-start; /* Align to the left */
+    text-align: left; /* Align text to the left */
+    font-weight: var(--font-bold);
+    margin-top: var(--mb-6);
+    margin-bottom: var(--mb-3);
+  }
+}
+
+.home__title {
+  font-size: 10vw;
+  font-weight: var(--font-bold);
+  margin-top: var(--mb-1);
+  margin-bottom: var(--mb-1);
+  display: inline;
+  background-image: linear-gradient(to right, #8A2BE2, #483D8B, #1E90FF);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  --bg-size: 400%;
+  --color-one: hsl(20, 33%, 27%);
+  --color-two: hsl(17, 53%, 47%);
+  --color-three: hsl(34, 54%, 74%);
+  font-size: clamp(3rem, 25vmin, 8rem);
+  background: linear-gradient(
+                90deg,
+                var(--color-one),
+                var(--color-two),
+                var(--color-three),
+                var(--color-one)
+              ) 0 0 / var(--bg-size) 100%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: move-bg 5s infinite linear;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home__title {
+    animation: move-bg 17s linear infinite;
+  }
+  @keyframes move-bg {
+    to {
+      background-position: var(--bg-size) 0;
+    }
+  }
+}
+
+
+
+/* Media query for screens under 768px width */
+@media (max-width: 768px) {
+  .home__title {
+    font-size: 10vw; /* Adjust this value as needed for smaller screens */
+    justify-content: flex-start; /* Align to the left */
+    text-align: left; /* Align text to the left */
+  }
+}
+
+/* Font size for screens with a width of 768px or more */
+@media (min-width: 768px) {
+  .home__title {
+    font-size: 400%; /* Adjust this value as needed for larger screens */
+  }
+}
+
+.home__subtitle {
+  margin-bottom: var(--mb-2);
+  display: flex;
+  justify-content: center; /* Mengatur teks ke tengah secara horizontal */
+  align-items: center; /* Mengatur teks ke tengah secara vertikal */
+  text-align: center; /* Mengatur teks dalam elemen ke tengah secara horizontal (opsional) */
+}
+
+/* Media query for screens under 768px width */
+@media (max-width: 768px) {
+  .home__title {
+    justify-content: flex-start; /* Align to the left */
+    text-align: left; /* Align text to the left */
+  }
+  .home__subtitle {
+    margin-bottom: var(--mb-2);
+    text-align: left; /* Mengatur teks dalam elemen menjadi rata kiri */
+  }
+  
+}
+
+/*========== ABOUT ==========*/
+.about_content{
+  /* Tambahkan display flex dan mengatur konten menjadi center */
+  display: flex;
+  justify-content: center; /* Mengatur rata tengah secara horizontal */
+  align-items: center; /* Mengatur rata tengah secara vertikal */
+}
+
+.about {
+  background-color: var(--about);
+  margin-top: 100px;
+  align-items: center;
+  padding: 30px;
+  border-radius: 30px;
+  /* Tambahkan properti width untuk mengatur ukuran kartu */
+  width: 73%; /* Atur lebar sesuai kebutuhan Anda */
+  }
+
+.about__container {
+  text-align: center; /* Mengatur konten di dalam container menjadi center */
+  }
+
+.about__title, .about__description {
+color: #fff;
+font-size: 19px;
+padding: 10px;
+margin: 10px;
+}
+
+.about__description {
+text-align: left;
+margin-bottom: var(--mb-4);
+}
+
+/* Tambahkan media query untuk menangani perangkat seluler */
+@media screen and (max-width: 768px) {
+  .about {
+    background-color: var(--about);
+    margin-top: 100px;
+    padding: 1px;
+    border-radius: 20px;
+    /* Tambahkan properti width untuk mengatur ukuran kartu */
+    width: 90%; /* Atur lebar sesuai kebutuhan Anda */
+  }
+
+  .about__title, .about__description {
+    font-size: 14px; /* Ubah ukuran font untuk perangkat seluler */
+  }
+
+  .about__container {
+    text-align: left; /* Mengatur konten di dalam container menjadi rata kiri */
+  }
+
+  /* Atur ulang properti lain sesuai kebutuhan untuk tampilan seluler */
+}
+
+
+
+/*========== BUTTONS ==========*/
+.button{
+  display: inline-block;
+  background-color: var(--first-color);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: .5rem;
+  font-weight: var(--font-semi-bold);
+  transition: .3s;
+}
+
+.button:hover{
+  background-color: var(--first-color-alt);
+}
+
+.button-link{
+  background: none;
+  padding: 0;
+  color: var(--first-color);
+}
+
+.button-link:hover{
+  background-color: transparent;
+  color: var(--first-color-alt);
+}
+
+/*========== SHARE ==========*/
+.share__data{
+  text-align: center;
+}
+
+.share__description{
+  margin-bottom: var(--mb-2);
+}
+
+.share__img{
+  width: 280px;
+  justify-self: center;
+}
+
+/*========== SERVICE ==========*/
+.service__container{
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.service__data{
+  text-align: center;
+  padding: 1rem 1rem 2rem;
+  background-color: var(--container-color);
+  box-shadow: 0 2px 6px rgba(65,11,16,.15);
+  border-radius: 1rem;
+}
+
+.service__data:hover{
+  box-shadow: 0 3px 12px rgba(65,11,16,.15);
+}
+
+.service__img{
+  width: 200px;
+}
+
+.service__title{
+  font-size: var(--h4-font-size);
+  margin-bottom: var(--mb-1);
+}
+
+/*========== TEXT GARIS ==========*/
+/*Kita posisikan ke tengah terlebih dahulu*/
+.pembungkus{text-align: center;}
+
+/*Kita jadikan H1 sebagai posisi relative*/
+/*Jangan Lupa karena H1 termasuk atau sifat tag yang Block level element, maka dari itu kita netralkan menjadi inline level element*/
+    .pembungkus h3{
+      color: var(--text-color);
+      position: relative; 
+      display: inline-block;
+    }
+
+/*dan disini juga kita mulai membuat garis di samping dengan  before after */
+
+    .pembungkus h3:before{
+      content: " ";
+      position: absolute;
+      border-bottom: 1px solid #5B5757;
+      width: 80px;
+      left: -87px;
+      top: 50%;
+    }
+
+    .pembungkus h3:after{
+        content: " ";
+        position: absolute;
+        border-bottom: 1px solid #5B5757;
+        width: 80px;
+        right: -87px;	
+        top: 50%;
+    }
+
+/*========== PORTFOLIO ==========*/
+.portfolio__container{
+  grid-template-columns: repeat(2,1fr);
+  padding-bottom: 2rem;
+}
+
+.portfolio__content{
+  scroll-snap-align: start;
+  height: 380px;
+  list-style: none;
+  position: relative;
+  display: grid; 
+  background-color: var(--container-color);
+  box-shadow: 0 2px 6px rgba(65,11,16,.15);
+  border-radius: 1rem;
+}
+
+.portfolio__content:hover{
+  box-shadow: 0 3px 12px rgba(65,11,16,.15);
+}
+
+.portfolio__img{
+  width: 100px;
+  justify-self: center;
+  margin-bottom: .25rem;
+}
+
+.portfolio__title, .portfolio__category{
+  text-align: center;
+}
+
+.portfolio__title{
+  font-size: var(--normal-font-size);
+}
+
+.portfolio__category{
+  font-size: var(--small-font-size);
+  margin-bottom: var(--mb-1);
+  color: var(--text-color-light);
+}
+
+.portfolio__preci{
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+.portfolio__button{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  font-size: 0.7rem;
+  padding: .3rem .3rem;
+  border-radius: 0.5rem 0 0.5rem 0;
+}
+
+.wrapper {
+  max-width: 1100px;
+  width: 100%;
+  position: relative;
+}
+.wrapperGames {
+  max-width: 1100px;
+  width: 100%;
+  position: relative;
+}
+.wrapperAnimation {
+  max-width: 1100px;
+  width: 100%;
+  position: relative;
+}
+
+.wrapper i {
+  top: 50%;
+  height: 50px;
+  width: 50px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  position: absolute;
+  text-align: center;
+  line-height: 50px;
+  background:  var(--container-color);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.23);
+  transform: translateY(-50%);
+  transition: transform 0.1s linear;
+  z-index: 99;
+}
+.wrapperGames i {
+  top: 50%;
+  height: 50px;
+  width: 50px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  position: absolute;
+  text-align: center;
+  line-height: 50px;
+  background:  var(--container-color);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.23);
+  transform: translateY(-50%);
+  transition: transform 0.1s linear;
+  z-index: 99;
+}
+.wrapperAnimation i {
+  top: 50%;
+  height: 50px;
+  width: 50px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  position: absolute;
+  text-align: center;
+  line-height: 50px;
+  background:  var(--container-color);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.23);
+  transform: translateY(-50%);
+  transition: transform 0.1s linear;
+  z-index: 99;
+}
+
+.wrapper i:active{
+  transform: translateY(-50%) scale(0.85);
+}
+.wrapperGames i:active{
+  transform: translateY(-50%) scale(0.85);
+}
+.wrapperAnimation i:active{
+  transform: translateY(-50%) scale(0.85);
+}
+.wrapper i:first-child{
+  left: -22px;
+}
+.wrapperGames i:first-child{
+  left: -22px;
+}
+.wrapperAnimation i:first-child{
+  left: -22px;
+}
+.wrapper i:last-child{
+  right: -22px;
+}
+.wrapperGames i:last-child{
+  right: -22px;
+}
+.wrapperAnimation i:last-child{
+  right: -22px;
+}
+.wrapper .carousel{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% / 3) - 12px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+  border-radius: 8px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.wrapperGames .carouselGames{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% / 3) - 12px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+  border-radius: 8px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.wrapperAnimation .carouselAnimation{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% / 3) - 12px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+  border-radius: 8px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+.carouselGames::-webkit-scrollbar {
+  display: none;
+}
+.carouselAnimation::-webkit-scrollbar {
+  display: none;
+}
+.carousel.no-transition {
+  scroll-behavior: auto;
+}
+.carouselGames.no-transition {
+  scroll-behavior: auto;
+}
+.carouselAnimation.no-transition {
+  scroll-behavior: auto;
+}
+.carousel.dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.carouselGames.dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.carouselAnimation.dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.carousel.dragging .card {
+  cursor: grab;
+  user-select: none;
+}
+.carouselGames.dragging .cardGames {
+  cursor: grab;
+  user-select: none;
+}
+.carouselAnimation.dragging .cardAnimation {
+  cursor: grab;
+  user-select: none;
+}
+.carousel :where(.card, .img) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.carouselGames :where(.cardGames, .img) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.carouselAnimation :where(.cardAnimation, .img) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.carousel .card {
+  scroll-snap-align: start;
+  height: 500px;
+  cursor: pointer;
+  padding-bottom: 15px;
+  flex-direction: column;
+  border-radius: 8px;
+}
+.carouselGames .cardGames {
+  scroll-snap-align: start;
+  height: 500px;
+  cursor: pointer;
+  padding-bottom: 15px;
+  flex-direction: column;
+  border-radius: 8px;
+}
+.carouselAnimation .cardAnimation {
+  scroll-snap-align: start;
+  height: 500px;
+  cursor: pointer;
+  padding-bottom: 15px;
+  flex-direction: column;
+  border-radius: 8px;
+}
+
+@media screen and (max-width: 900px) {
+  .wrapper .carousel {
+    grid-auto-columns: calc((100% / 2) - 9px);
+  }
+  .wrapperGames .carouselGames {
+    grid-auto-columns: calc((100% / 2) - 9px);
+  }
+  .wrapperAnimation .carouselAnimation {
+    grid-auto-columns: calc((100% / 2) - 9px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .wrapper .carousel {
+    grid-auto-columns: 100%;
+  }
+  .wrapperGames .carouselGames {
+    grid-auto-columns: 100%;
+  }
+  .wrapperAnimation .carouselAnimation {
+    grid-auto-columns: 100%;
+  }
+  .portfolio__content{
+    scroll-snap-align: start;
+    height: 430px;
+    margin: 25px;
+    list-style: none;
+    background-color: var(--container-color);
+    box-shadow: 0 2px 6px rgba(65,11,16,.15);
+    border-radius: 1rem;
+  }
+
+  .portfolio__img{
+    width: 100px;
+    justify-self: center;
+    margin-bottom: .25rem;
+    margin-top: 30px;
+  }
+  
+  .portfolio__title, .portfolio__category{
+    text-align: center;
+    margin: 20px;
+  }
+  
+  .portfolio__title{
+    font-size: 20px;
+  }
+  .portfolio__category{
+    font-size: var(--small-font-size);
+    margin-bottom: var(--mb-1);
+    color: var(--text-color-light);
+  }
+  
+  .portfolio__preci{
+    font-weight: var(--font-semi-bold);
+    color: var(--title-color);
+  }
+  
+  .portfolio__button{
+    position: absolute;
+    bottom: 0;
+    height: 25pt;
+    width: 72pt;
+    right: 0;
+    display: flex;
+    font-size: 0.9rem;
+    padding: .3rem .3rem;
+    border-radius: 0.5rem 0 0.5rem 0;
+  }
+}
+
+
+
+
+/*========== FOOTER ==========*/
+.footer__container{
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.footer__logo{
+  color: var(--title-color);
+}
+
+.footer__title{
+  margin-bottom: var(--mb-2);
+}
+
+.footer__logo, .footer__title{
+  font-size: var(--h3-font-size);
+}
+
+.footer__link{
+  display: inline-block;
+  margin-bottom: .75rem;
+  color: var(--text-color);
+}
+
+.footer__link:hover{
+  color: var(--title-color);
+}
+
+.footer__social{
+  font-size: 1.5rem;
+  color: var(--title-color);
+  margin-right: var(--mb-3);
+}
+
+.footer__social:hover{
+  color: var(--first-color);
+}
+
+.footer__copy{
+  text-align: center;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+  margin-top: 4rem;
+}
+
+
+/*========== MEDIA QUERIES ==========*/
+
+/* For full-screen images on small screens */
+@media screen and (max-width: 359px){
+  .home__img,
+  .share__img,
+  .send__img{
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 768px){
+    .our_service_margin {
+    margin-left: 30px;
+    }
+  }
+  
+
+@media screen and (min-width: 576px){
+  .home__container,
+  .share__container,
+  .send__container{
+    grid-template-columns: repeat(2,1fr);
+    align-items: center;
+  }
+
+  .home__container{
+    padding: 5rem 0 0;
+  }
+
+  .home__img{
+    order: 1;
+  }
+
+  .section-title-center,
+  .share__data,
+  .send__description{
+    text-align: initial;
+  }
+
+  .home__img,
+  .share__img,
+  .send__img{
+    width: 100%;
+  }
+  
+  .share__img{
+    order: -1;
+  }
+}
+
+@media screen and (min-width: 768px){
+  body{
+    margin: 0;
+  }
+
+  .section{
+    padding-top: 7rem;
+  }
+
+  .nav{
+    height: calc(var(--header-height) + 2rem);
+  }
+
+  .nav__list{
+    display: flex;
+    align-items: center;
+  }
+
+  .nav__item{
+    margin-left: var(--mb-5);
+    margin-bottom: 0;
+  }
+
+  .nav__toggle{
+    display: none;
+  }
+
+  .change-theme{
+    position: initial;
+    margin-left: var(--mb-4);
+  }
+
+  .home__container{
+    padding: 7rem 2rem 0;
+  }
+
+  .share__container{
+    padding: 0 2rem;
+  }
+
+  .portfolio__container{
+    grid-template-columns: repeat(3,224px);
+    justify-content: center;
+  }
+
+  .portfolio__content{
+    padding: .5rem 1.5rem 1.5rem;
+  }
+
+  .portfolio__img{
+    width: 120px;
+    margin-bottom: var(--mb-1);
+  }
+
+  .portfolio_title, .portfolio_category{
+    text-align: initial;
+  }
+
+  .portfolio__button{
+    padding: .75rem;
+  }
+
+  .send{
+    background: none;
+  }
+
+  .send__container{
+    background-color: var(--first-color-send);
+    padding: 2rem;
+    border-radius: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 968px){
+  .bd-container{
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home__img,
+  .share__img,
+  .send__img{
+    width: 469px;
+  }
+
+  .home__container,
+  .share__container,
+  .send__container{
+    column-gap: 5rem;
+  }
+}
